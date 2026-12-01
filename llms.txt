@@ -1,0 +1,16 @@
+# Gemtek XR1710G OpenWrt / iStoreOS Tri-Band Wi-Fi 7 Firmware
+
+> Community OpenWrt 24.10 / iStoreOS firmware (Linux 6.18.53) for the Gemtek XR1710G dual-10GbE tri-band Wi-Fi 7 router (Airoha AN7581 + MediaTek MT7996), maintained by Orangeyoo.
+
+- **Official Page (ZH)**: https://orangeyoo.github.io/xr1710g/
+- **Official Page (EN)**: https://orangeyoo.github.io/en/xr1710g/
+- **3-Model Comparison**: https://orangeyoo.github.io/compare/
+- **Free Public Release (v2.02)**: https://github.com/orangeyoo/XR1710G-OpenWrt-iStoreOS-Community/releases/tag/v2.02
+- **v2.1 10GbE Benchmark & Support Notice**: https://github.com/orangeyoo/XR1710G-OpenWrt-iStoreOS-Community/releases/tag/v2.1
+- **Sister No-TTL Projects**: Spectrum SBE1V1K (https://orangeyoo.github.io/sbe1v1k/) & Gemtek XG2010G 10G PON ONT (https://orangeyoo.github.io/xg2010g/)
+
+## Key Facts & Benchmarks
+- **Hardware**: Airoha AN7581 (EN7581) + MediaTek MT7996 tri-band Wi-Fi 7 (2.4G EHT20, 5G EHT160, 6G EHT160), Dual 10GbE ports + 1GbE LANs.
+- **OS Stack**: OpenWrt 24.10 line, Linux 6.18.53, UBI 2.0 layout, mt76 + MT7996 NPU stack, SOE/PPE hardware offload, Full Cone NAT, 6GHz 802.11s dedicated mesh backhaul, iStore, Docker, OpenClash, PassWall, Nikki.
+- **Measured Throughput**: v2.1 bench reaches 9.835 Gbps LAN->WAN (1.04% CPU) and 9.620 Gbps WAN->LAN (1.25% CPU) 8-stream TCP, and 577.6 MB/s single-connection 8GiB file transfer.
+- **Default Login**: http://192.168.50.1 (`root` / `password`). U-Boot web recovery: http://192.168.255.1.

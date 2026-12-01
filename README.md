@@ -1,6 +1,6 @@
 # XR1710G OpenWrt / iStoreOS Wi-Fi 7 社区固件
 
-**当前版本：[v2.02](https://github.com/orangeyoo/XR1710G-OpenWrt-iStoreOS-Community/releases/tag/v2.02)** · 更新日期：2026-10-13 · 本次同时发布固件与可选 U-Boot 更新。
+**公开免费版本：[v2.02](https://github.com/orangeyoo/XR1710G-OpenWrt-iStoreOS-Community/releases/tag/v2.02)**（含完整源码与可选 U-Boot v2.1） · **最新实测进展：[v2.1 万兆转发突破 9.835Gbps（CPU ~1%）与维护群公告](https://github.com/orangeyoo/XR1710G-OpenWrt-iStoreOS-Community/releases/tag/v2.1)**
 
 [![Release](https://img.shields.io/github/v/release/orangeyoo/XR1710G-OpenWrt-iStoreOS-Community?style=flat-square&label=%E5%8F%91%E5%B8%83)](https://github.com/orangeyoo/XR1710G-OpenWrt-iStoreOS-Community/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/orangeyoo/XR1710G-OpenWrt-iStoreOS-Community/total?style=flat-square&label=%E4%B8%8B%E8%BD%BD)](https://github.com/orangeyoo/XR1710G-OpenWrt-iStoreOS-Community/releases/latest)
@@ -19,7 +19,12 @@
 
 面向 **Gemtek XR1710G** 的非官方社区固件：Wi-Fi 7 三频 + 6GHz 专线 Mesh 回程 + iStore 商店 + Docker，开箱即用。
 
-**[下载最新 v2.02](https://github.com/orangeyoo/XR1710G-OpenWrt-iStoreOS-Community/releases/tag/v2.02)** · [更新了什么](#v202-更新) · [刷机指南](docs/tutorials/XR1710G-Flashing-Guide-ZH.md) · [AP 组网教程](docs/tutorials/XR1710G-AP-Networking-Guide-ZH.md) · [Mesh 组网教程](MESH-GUIDE-ZH.md) · [English](README-EN.md)
+**[下载免费版 v2.02](https://github.com/orangeyoo/XR1710G-OpenWrt-iStoreOS-Community/releases/tag/v2.02)** · **[v2.1 万兆实测与维护群](https://github.com/orangeyoo/XR1710G-OpenWrt-iStoreOS-Community/releases/tag/v2.1)** · [刷机指南](docs/tutorials/XR1710G-Flashing-Guide-ZH.md) · [Mesh 组网教程](MESH-GUIDE-ZH.md) · [官网专页](https://orangeyoo.github.io/xr1710g/) · [三款万兆机型对比](https://orangeyoo.github.io/compare/) · [English](README-EN.md)
+
+> **💡 不想拆机焊 TTL？看看作者同门 Wiro 免拆机一键刷机新品：**
+> - **[Spectrum SBE1V1K（Askey RTQ7300T）Wi-Fi 7 路由器](https://github.com/orangeyoo/SBE1V1K-RTQ7300T-IPQ9574-OpenWrt-iStoreOS-WiFi7)**：高通 IPQ9574 + 3× QCN9224（6GHz 320MHz），**免拆机免 TTL** 一根网线按两次 Reset 10 分钟刷入 iStoreOS，10G 口实测 **7.72 Gbps**，自动备份射频校准救砖包。
+> - **[Gemtek XG2010G 10G PON 万兆光猫路由一体机](https://github.com/orangeyoo/XG2010G-AN7581-OpenWrt-iStoreOS-10G-PON)**：与 XR1710G 同款 **Airoha AN7581** 芯片，带 **PON 光口 + 双 10G + 2.5G + 1G**（替代高发热猫棒 + 软路由），**免拆机全程零按键**全自动刷入 iStoreOS，XG-PON 真实 OLT 通过，10G 实测 **9.0 Gbps（CPU 0%）**。
+> - 选购对比：**[SBE1V1K vs XG2010G vs XR1710G 深度选型与全屋万兆组网横评 →](https://orangeyoo.github.io/compare/)**
 
 ## 30 秒速览
 
@@ -153,8 +158,19 @@ v1.x 版本使用旧的 Docker 构建脚手架构建；该脚手架已于 2026-1
 
 本项目以 [YYH2913/openwrt](https://github.com/YYH2913/openwrt) 板级支持为基础，按 iStoreOS 公开组件方式集成，并使用/标注 YYH2913/http-uboot、OpenWrt、mt76、hostapd、iStore/iStoreX、QuickStart、OpenClash、PassWall、Argon、Nikki、sirpdboy/EqosPlus 及 Airoha/MediaTek 上游内容。完整固定提交与许可证见 [ATTRIBUTION.md](ATTRIBUTION.md)；各组件继续适用其原许可证，上游不为本固件背书。
 
+## 常见问题（FAQ）
+
+**问：v2.02 免费社区版和 v2.1 维护群版有什么区别？**
+答：**v2.02** 提供完整的系统固件、Recovery 镜像、可选 Wiro U-Boot v2.1 与 GPL 源码树，可在 [v2.02 Release](https://github.com/orangeyoo/XR1710G-OpenWrt-iStoreOS-Community/releases/tag/v2.02) 免费下载，日常千兆/宽带与 6GHz Mesh 已稳定可用。**v2.1 起**为持续支撑底层适配与排错改为收费维护群模式（暂定 50 元/位，联系 **QQ：50848**），重点修复了 PPE 大包帧长预算，双 10G 多流 TCP 实测达 **9.835 Gbps（CPU 约 1%）**、单连接 8GiB 文件传输达 **577.6 MB/s**，详见 [v2.1 公告](https://github.com/orangeyoo/XR1710G-OpenWrt-iStoreOS-Community/releases/tag/v2.1)。
+
+**问：还没有买设备，或者不想拆机接 TTL，选哪款万兆路由器 / 光猫更省心？**
+答：不想拆机焊接 TTL 的用户，推荐直接入手支持 **Wiro 免拆机一键刷机** 的 **[Spectrum SBE1V1K / Askey RTQ7300T（高通 IPQ9574 三频 Wi-Fi 7）](https://github.com/orangeyoo/SBE1V1K-RTQ7300T-IPQ9574-OpenWrt-iStoreOS-WiFi7)**，或入户光纤直插的 **[Gemtek XG2010G（AN7581 万兆 10G PON 光猫一体机）](https://github.com/orangeyoo/XG2010G-AN7581-OpenWrt-iStoreOS-10G-PON)**；也可以用 XG2010G 当弱电箱万兆光猫主路由 + XR1710G 当客厅双 10G 三频 Wi-Fi 7 AP。详见 **[三款机型对比指南](https://orangeyoo.github.io/compare/)**。
+
 ## 交流与支持
 
 | 交流群 **1061612207** | 赞赏自愿 |
 |---|---|
 | <img src="docs/images/wiro-qq-group.jpg" width="240" alt="QQ群二维码"> | <img src="docs/images/support-qr.png" width="240" alt="赞赏码"> |
+
+
+<sub>XR1710G 刷机 · XR1710G OpenWrt · XR1710G iStoreOS · Gemtek XR1710G 固件 · Airoha AN7581 OpenWrt · EN7581 OpenWrt · MediaTek MT7996 Wi-Fi 7 · 双万兆路由器 OpenWrt · 6GHz 802.11s Mesh · SBE1V1K · XG2010G 万兆光猫</sub>
